@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Focus Timer</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Focus</h1>
+      <div class="streak" id="streak">
+        <span class="streak-flame">🔥</span>
+        <span id="streakCount">0</span>
+        <span class="streak-label">day streak</span>
+      </div>
+    </header>
+
+    <main class="timer-card">
+      <div class="mode-switch" id="modeSwitch">
+        <button class="mode-btn active" data-mode="focus" data-mins="25">Focus</button>
+        <button class="mode-btn" data-mode="short" data-mins="5">Short Break</button>
+        <button class="mode-btn" data-mode="long" data-mins="15">Long Break</button>
+      </div>
+
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 300 300">
+          <circle class="ring-bg" cx="150" cy="150" r="135"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="150" cy="150" r="135"></circle>
+        </svg>
+        <div class="ring-center">
+          <div class="time" id="timeDisplay">25:00</div>
+          <div class="current-task" id="currentTaskLabel">No task selected</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn secondary" id="resetBtn" title="Reset">↺</button>
+        <button class="btn primary" id="startPauseBtn">Start</button>
+        <button class="btn secondary" id="skipBtn" title="Skip">⏭</button>
+      </div>
+
+      <div class="session-count" id="sessionCount">Sessions completed today: 0</div>
+    </main>
+
+    <section class="tasks-card">
+      <div class="tasks-header">
+        <h2>Tasks</h2>
+        <span class="tasks-hint">Click a task to focus on it</span>
+      </div>
+      <form id="taskForm" class="task-form">
+        <input type="text" id="taskInput" placeholder="What are you working on?" autocomplete="off" maxlength="80" />
+        <button type="submit" class="btn primary small">Add</button>
+      </form>
+      <ul class="task-list" id="taskList"></ul>
+    </section>
+  </div>
+
+  <div class="celebration" id="celebration">
+    <div class="celebration-content">
+      <div class="celebration-emoji">✨</div>
+      <div class="celebration-text" id="celebrationText">Session complete!</div>
+    </div>
+  </div>
+
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <audio id="chime" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
