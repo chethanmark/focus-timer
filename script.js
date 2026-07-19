@@ -1,5 +1,5 @@
 (() => {
-  const DURATIONS = { focus: 0.05, short: 0.05, long: 0.05 };
+  const DURATIONS = { focus: 25, short: 5, long: 15 };
   const COLORS = { focus: 'var(--focus-color)', short: 'var(--short-color)', long: 'var(--long-color)' };
   const CIRCUMFERENCE = 2 * Math.PI * 135;
 
